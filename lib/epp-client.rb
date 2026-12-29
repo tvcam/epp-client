@@ -1,7 +1,10 @@
 require 'openssl'
 require 'socket'
 require 'time'
-require 'xml'
+require 'libxml-ruby'
+# libxml-ruby 6 dropped lib/xml.rb and lib/libxml.rb. xml.rb did exactly this:
+# expose LibXML::XML as a top-level XML constant (EPP classes use XML::Node etc.).
+include LibXML unless Object.include?(LibXML)
 
 require File.expand_path('../epp-client/version', __FILE__)
 
